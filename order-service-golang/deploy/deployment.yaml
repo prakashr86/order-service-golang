@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  labels:
+    app: order-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: us-central1-docker.pkg.dev/lyrical-mason-465314-f4/go-services/order-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8081
+          env:
+            - name: GCP_PROJECT_ID
+              value: "lyrical-mason-465314-f4"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: "orderpaymentdb"
+            - name: DB_USER
+              value: "postgres"
+            - name: DB_HOST
+              value: "34.57.113.181"
+            - name: ORDER_TOPIC_ID
+              value: "orderpayment"
+            - name: REDIS_HOST
+              value: "redis-master.default.svc.cluster.local:6379"
